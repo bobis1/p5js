@@ -2,7 +2,11 @@
 //let collums = 500;
 let grid = [];
 let cellsize = 1;
-
+let rectangles = [];
+let movementX = 0;
+let movementY = 0;
+let interval = 5000;
+let rectangleAmount = 0;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -12,16 +16,31 @@ function setup() {
 function mouseClicked() {
   x = mouseX;
   y = mouseY;
+  movementX = 0;
+  movementY = 0;
+  //rectangles.push(1);
+  movementX = mouseX;
+  movementY = mouseY;
+  rectangleAmount++;
+  rectangles.push(new rect(movementX, movementY, 55, 50, 20));
 }
+
+
 
 
 function draw() {
-  if(mouseIsPressed){
-    r = random(255); // r is a random number between 0 - 255
-    g = random(100,200); // g is a random number betwen 100 - 200
-    b = random(100); // b is a random number between 0 - 100
-    a = random(200,255); 
-    fill(r, g, b, a);
-    rect(mouseX, mouseY, 55, 50, 20);
+ // translate(movementX, movementY);
+  noStroke();
+  r = random(255); // r is a random number between 0 - 255
+  g = random(100,200); // g is a random number betwen 100 - 200
+  b = random(100); // b is a random number between 0 - 100
+  a = random(200,255); 
+  rectMode(CENTER);
+  fill(r, g, b, a);
+  for(let i = 0; i < rectangleAmount; i++){
+      rect(movementX, movementY, 55, 50, 20);
+      movementX += random(-10, 10);
+      movementY += random(-10, 10);
   }
 }
+
