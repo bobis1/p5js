@@ -30,7 +30,7 @@ function mouseClicked() {
 
 function draw() {
  // translate(movementX, movementY);
-  noStroke();
+ let rectangle = createRectangle();
   r = random(255); // r is a random number between 0 - 255
   g = random(100,200); // g is a random number betwen 100 - 200
   b = random(100); // b is a random number between 0 - 100
@@ -42,5 +42,19 @@ function draw() {
       movementX += random(-10, 10);
       movementY += random(-10, 10);
   }
+}
+
+function createRectangle() {
+  // Define flower object.
+  let rectangle = {
+    x: random(20,380),
+    y: random(20,380),
+    size: random(20,75),
+    lifespan: random(255,300),
+    color: color(random(255), random(255), random(255)),
+  };
+  
+  // Return flower object.
+  return rectangle;
 }
 
