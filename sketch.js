@@ -7,6 +7,7 @@ let movementX = 0;
 let movementY = 0;
 let interval = 5000;
 let rectangleAmount = 0;
+let borders = true;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -35,6 +36,9 @@ function draw() {
   g = random(100,200); // g is a random number betwen 100 - 200
   b = random(100); // b is a random number between 0 - 100
   a = random(200,255); 
+  if(!borders){
+    noStroke();
+  }
   rectMode(CENTER);
   fill(r, g, b, a);
   for(let i = 0; i < rectangleAmount; i++){
@@ -45,7 +49,6 @@ function draw() {
 }
 
 function createRectangle() {
-  // Define flower object.
   let rectangle = {
     x: random(20,380),
     y: random(20,380),
@@ -54,7 +57,15 @@ function createRectangle() {
     color: color(random(255), random(255), random(255)),
   };
   
-  // Return flower object.
   return rectangle;
+}
+
+function toggleBorders(){
+  borders = !borders;
+  if(!borders){
+    noStroke();
+  } else{
+    stroke();
+  }
 }
 
