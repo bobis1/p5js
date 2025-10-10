@@ -36,9 +36,9 @@ function draw() {
   g = random(100,200); // g is a random number betwen 100 - 200
   b = random(100); // b is a random number between 0 - 100
   a = random(200,255); 
-  if(!borders){
+ /* if(!borders){
     noStroke();
-  }
+  }*/
   rectMode(CENTER);
   fill(r, g, b, a);
   for(let i = 0; i < rectangleAmount; i++){
