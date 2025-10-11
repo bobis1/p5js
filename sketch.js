@@ -12,6 +12,8 @@ let Xoffset;
 let Yoffset;
 let gravitySlider;
 let growthSlider;
+let plantAmount = 0;
+
 function setup() {
   growthSlider = createSlider(0, 255, 0);
   growthSlider.position(10, 30);
@@ -29,8 +31,9 @@ function mouseClicked() {
   rectangles.push(1);
   movementX = mouseX;
   movementY = mouseY;
-  rectangleAmount += 10;
+  rectangleAmount += random(1,2)-plantAmount;
   rectangles.push(new rect(movementX, movementY, 55, 50, 20));
+  plantAmount++;
 }
 
 
