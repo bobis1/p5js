@@ -2,7 +2,6 @@
 //let collums = 500;
 let grid = [];
 let cellsize = 1;
-let rectangles = [];
 let movementX = 0;
 let movementY = 0;
 let interval = 5000;
@@ -12,6 +11,7 @@ let Xoffset;
 let Yoffset;
 let gravitySlider;
 let growthSlider;
+let fertilitySlider;
 let plantAmount = 0;
 
 function setup() {
@@ -28,11 +28,10 @@ function setup() {
 function mouseClicked() {
   movementX = 0;
   movementY = 0;
-  rectangles.push(1);
   movementX = mouseX;
   movementY = mouseY;
-  rectangleAmount += random(1,2)-plantAmount;
-  rectangles.push(new rect(movementX, movementY, 55, 50, 20));
+  rectangleAmount += random(1,5)-plantAmount;
+  console.log(rectangleAmount);
   plantAmount++;
 }
 
