@@ -8,6 +8,8 @@ let movementY = 0;
 let interval = 5000;
 let rectangleAmount = 0;
 let borders = true;
+let Xoffset;
+let Yoffset;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -22,7 +24,7 @@ function mouseClicked() {
   //rectangles.push(1);
   movementX = mouseX;
   movementY = mouseY;
-  rectangleAmount++;
+  rectangleAmount += 10;
   rectangles.push(new rect(movementX, movementY, 55, 50, 20));
 }
 
@@ -42,9 +44,11 @@ function draw() {
   rectMode(CENTER);
   fill(r, g, b, a);
   for(let i = 0; i < rectangleAmount; i++){
+      Xoffset = 0//movementX * 0.0125;
+      Yoffset = 0//movementY * 0.0125;
       rect(movementX, movementY, 55, 50, 20);
-      movementX += random(-10, 10);
-      movementY += random(-10, 10);
+      movementX = random(-10, 10)+Xoffset+movementX;
+      movementY = random(-10, 10)+Yoffset+movementY;
   }
 }
 
