@@ -31,8 +31,12 @@ function mouseClicked() {
   movementX = mouseX;
   movementY = mouseY;
   rectangleAmount += random(1,5)-plantAmount;
+  if(rectangleAmount < 0 ){
+    rectangleAmount = 1
+  }
   console.log(rectangleAmount);
   plantAmount++;
+
 }
 
 
